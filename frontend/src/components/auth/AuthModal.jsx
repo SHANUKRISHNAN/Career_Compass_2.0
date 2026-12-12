@@ -73,7 +73,7 @@ export default function AuthModal({
         auth-modal fixed inset-0 m-auto
         max-h-[90dvh] w-[calc(100%-2rem)] max-w-lg
         overflow-y-auto rounded-3xl border-0
-        bg-white p-0 text-slate-900 shadow-2xl
+        bg-surface p-0 text-heading shadow-2xl
       "
     >
       <div className="relative p-6 sm:p-10">
@@ -84,8 +84,8 @@ export default function AuthModal({
           aria-label="Close authentication dialog"
           className="
             absolute top-4 right-4 rounded-full
-            p-2 text-slate-500 transition
-            hover:bg-slate-100 hover:text-slate-900
+            p-2 text-muted transition
+            hover:bg-secondary hover:text-heading
             focus-visible:outline-2
             focus-visible:outline-primary
           "

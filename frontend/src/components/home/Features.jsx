@@ -25,7 +25,7 @@ export default function Features() {
   return (
     <section
       id="explore"
-      className="scroll-mt-20 bg-white py-24"
+      className="scroll-mt-20 bg-background py-24"
     >
       <div className="mx-auto max-w-7xl px-6">
 
@@ -47,9 +47,9 @@ export default function Features() {
           {features.map(({ icon: Icon, title, description }) => (
             <article
               key={title}
-              className="group rounded-2xl border border-slate-200 bg-white p-8 transition duration-300 hover:border-indigo-300 hover:shadow-xl"
+              className="group rounded-2xl border border-line bg-surface p-8 transition duration-300 hover:border-primary hover:shadow-xl"
             >
-              <div className="mb-6 inline-flex rounded-2xl bg-indigo-50 p-4 text-primary transition group-hover:bg-primary group-hover:text-white">
+              <div className="mb-6 inline-flex rounded-2xl bg-secondary p-4 text-primary transition group-hover:bg-primary group-hover:text-white">
                 <Icon size={28} strokeWidth={1.8} />
               </div>
 
