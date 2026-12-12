@@ -57,6 +57,7 @@ export function createAuthService({
       const response = await fetch(url, {
         method: "POST",
         headers,
+        credentials: "include",
         body: JSON.stringify(payload),
         signal: controller.signal,
       });
@@ -185,6 +186,7 @@ function findErrorMessage(value) {
 
 export const authService = createAuthService({
   baseUrl: import.meta.env.VITE_API_BASE_URL || "",
-  loginPath: "/api/users/login/",
-  registerPath: "/api/users/register/",
+  loginPath: import.meta.env.VITE_AUTH_LOGIN_PATH || "/api/users/login/",
+  registerPath:
+    import.meta.env.VITE_AUTH_REGISTER_PATH || "/api/users/register/",
 });

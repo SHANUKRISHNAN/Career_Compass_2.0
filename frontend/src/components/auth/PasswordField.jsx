@@ -31,7 +31,7 @@ export default function PasswordField({
     <div className="space-y-2">
       <label
         htmlFor={id}
-        className="block text-sm font-medium text-slate-700"
+        className="block text-sm font-medium text-heading"
       >
         {label}
       </label>
@@ -40,7 +40,7 @@ export default function PasswordField({
         <LockKeyhole
           aria-hidden="true"
           size={19}
-          className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-slate-400"
+          className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-muted"
         />
 
         <input
@@ -59,14 +59,14 @@ export default function PasswordField({
           aria-invalid={Boolean(error)}
           aria-describedby={describedBy}
           className={`
-            w-full rounded-xl border bg-white py-3.5 pl-12 pr-14
-            text-sm text-slate-900 outline-none transition
-            placeholder:text-slate-400 focus:ring-4
-            disabled:cursor-not-allowed disabled:bg-slate-100
+            w-full rounded-xl border bg-surface py-3.5 pl-12 pr-14
+            text-sm text-heading outline-none transition
+            placeholder:text-muted focus:ring-4
+            disabled:cursor-not-allowed disabled:bg-background
             ${
               error
                 ? "border-red-500 focus:ring-red-100"
-                : "border-slate-300 focus:border-primary focus:ring-indigo-100"
+                : "border-line focus:border-primary focus:ring-accent/50"
             }
           `}
         />
@@ -79,8 +79,8 @@ export default function PasswordField({
           aria-controls={id}
           className="
             absolute top-1/2 right-2 -translate-y-1/2
-            rounded-lg p-2.5 text-slate-500
-            transition hover:bg-slate-100 hover:text-primary
+            rounded-lg p-2.5 text-muted
+            transition hover:bg-secondary hover:text-primary
             focus-visible:outline-2 focus-visible:outline-primary
             disabled:opacity-50
           "
@@ -94,7 +94,7 @@ export default function PasswordField({
       </div>
 
       {hint && (
-        <p id={hintId} className="text-xs text-slate-500">
+        <p id={hintId} className="text-xs text-muted">
           {hint}
         </p>
       )}

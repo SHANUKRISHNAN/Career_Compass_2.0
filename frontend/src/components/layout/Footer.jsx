@@ -1,8 +1,10 @@
 import { Compass } from "lucide-react";
 
+const currentYear = new Date().getFullYear();
+
 export default function Footer() {
   return (
-    <footer className="border-t border-slate-200 bg-white">
+    <footer className="border-t border-line bg-surface">
       <div className="mx-auto max-w-7xl px-6 py-10">
 
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-center">
@@ -22,7 +24,7 @@ export default function Footer() {
 
           <nav
             aria-label="Footer navigation"
-            className="flex flex-wrap gap-6 text-sm text-slate-600"
+            className="flex flex-wrap gap-6 text-sm text-muted"
           >
             <a href="#home" className="hover:text-primary">
               Home
@@ -38,8 +40,8 @@ export default function Footer() {
           </nav>
         </div>
 
-        <div className="mt-8 border-t border-slate-200 pt-6 text-center text-sm text-muted">
-          © {new Date().getFullYear()} CareerCompass.
+        <div className="mt-8 border-t border-line pt-6 text-center text-sm text-muted">
+          © {currentYear} CareerCompass.
           All rights reserved.
         </div>
       </div>

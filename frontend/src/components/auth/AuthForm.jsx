@@ -247,7 +247,7 @@ export default function AuthForm({
       <div
         role="group"
         aria-label="Authentication mode"
-        className="mb-8 grid grid-cols-2 gap-1 rounded-xl bg-slate-100 p-1.5"
+        className="mb-8 grid grid-cols-2 gap-1 rounded-xl bg-secondary p-1.5"
       >
         {["login", "register"].map((item) => (
           <button
@@ -263,8 +263,8 @@ export default function AuthForm({
               disabled:cursor-not-allowed
               ${
                 mode === item
-                  ? "bg-white text-primary shadow-sm"
-                  : "text-slate-500 hover:text-slate-900"
+                  ? "bg-surface text-primary shadow-sm"
+                  : "text-muted hover:text-heading"
               }
             `}
           >
@@ -385,8 +385,8 @@ export default function AuthForm({
           className="
             flex w-full items-center justify-center gap-3
             rounded-xl bg-primary px-6 py-3.5 font-semibold
-            text-white shadow-lg shadow-indigo-100
-            transition hover:bg-indigo-700
+            text-white shadow-lg shadow-primary/20
+            transition hover:bg-action-hover hover:text-heading
             focus-visible:outline-2 focus-visible:outline-offset-4
             focus-visible:outline-primary
             disabled:cursor-not-allowed disabled:opacity-60

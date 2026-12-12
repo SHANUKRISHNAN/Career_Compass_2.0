@@ -22,7 +22,7 @@ export default function FormField({
     <div className="space-y-2">
       <label
         htmlFor={id}
-        className="block text-sm font-medium text-slate-700"
+        className="block text-sm font-medium text-heading"
       >
         {label}
       </label>
@@ -32,7 +32,7 @@ export default function FormField({
           <Icon
             aria-hidden="true"
             size={19}
-            className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-slate-400"
+            className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-muted"
           />
         )}
 
@@ -51,16 +51,16 @@ export default function FormField({
           aria-invalid={Boolean(error)}
           aria-describedby={error ? errorId : undefined}
           className={`
-            w-full rounded-xl border bg-white py-3.5 pr-4
-            text-sm text-slate-900 outline-none transition
-            placeholder:text-slate-400
+            w-full rounded-xl border bg-surface py-3.5 pr-4
+            text-sm text-heading outline-none transition
+            placeholder:text-muted
             focus:ring-4 disabled:cursor-not-allowed
-            disabled:bg-slate-100 disabled:opacity-70
+            disabled:bg-background disabled:opacity-70
             ${Icon ? "pl-12" : "pl-4"}
             ${
               error
                 ? "border-red-500 focus:ring-red-100"
-                : "border-slate-300 focus:border-primary focus:ring-indigo-100"
+                : "border-line focus:border-primary focus:ring-accent/50"
             }
           `}
         />
