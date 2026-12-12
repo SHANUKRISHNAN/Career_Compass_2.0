@@ -1,13 +1,17 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary: #4f46e5;
-  --color-secondary: #818cf8;
-  --color-background: #f8fafc;
-  --color-heading: #0f172a;
-  --color-muted: #64748b;
+  --color-primary: #93451c;
+  --color-secondary: #fff2c7;
+  --color-background: #faf9f5;
+  --color-surface: #fffdf8;
+  --color-accent: #ffddb9;
+  --color-action: #ffc58c;
+  --color-action-hover: #ffb66e;
+  --color-line: #d9cfc0;
+  --color-heading: #29241f;
+  --color-muted: #665c50;
 }
-
 html {
   scroll-behavior: smooth;
 }

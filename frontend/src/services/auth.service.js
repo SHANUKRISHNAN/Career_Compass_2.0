@@ -57,14 +57,18 @@ export function createAuthService({
       const response = await fetch(url, {
         method: "POST",
         headers,
-        credentials: "include",
         body: JSON.stringify(payload),
         signal: controller.signal,
       });
 
+      const contentType =
+        response.headers.get("content-type") || "";
+      const isJson = contentType.includes("application/json");
+      const data = isJson ? await response.json() : null;
+
       if (!response.ok) {
         throw new AuthRequestError(
-          getErrorMessage(response.status),
+          getErrorMessage(response.status, data),
           response.status
         );
       }
@@ -73,16 +77,11 @@ export function createAuthService({
         return null;
       }
 
-      const contentType =
-        response.headers.get("content-type") || "";
-
-      if (!contentType.includes("application/json")) {
+      if (!isJson) {
         throw new AuthRequestError(
           "The server returned an unexpected response."
         );
       }
-
-      const data = await response.json();
 
       // Supports APIs that return success: false with JSON.
       if (data?.success === false) {
@@ -117,12 +116,23 @@ export function createAuthService({
     },
 
     register(details) {
-      return request(registerPath, details);
+      return request(registerPath, {
+        full_name: details.name,
+        email: details.email,
+        password: details.password,
+        confirm_password: details.confirmPassword,
+      });
     },
   };
 }
 
-function getErrorMessage(status) {
+function getErrorMessage(status, data) {
+  const serverMessage = findErrorMessage(data);
+
+  if (serverMessage) {
+    return serverMessage;
+  }
+
   switch (status) {
     case 400:
     case 422:
@@ -145,8 +155,36 @@ function getErrorMessage(status) {
   }
 }
 
+function findErrorMessage(value) {
+  if (typeof value === "string" && value.trim()) {
+    return value;
+  }
+
+  if (Array.isArray(value)) {
+    for (const item of value) {
+      const message = findErrorMessage(item);
+
+      if (message) {
+        return message;
+      }
+    }
+  }
+
+  if (value && typeof value === "object") {
+    for (const item of Object.values(value)) {
+      const message = findErrorMessage(item);
+
+      if (message) {
+        return message;
+      }
+    }
+  }
+
+  return "";
+}
+
 export const authService = createAuthService({
   baseUrl: import.meta.env.VITE_API_BASE_URL || "",
-  loginPath: import.meta.env.VITE_AUTH_LOGIN_PATH,
-  registerPath: import.meta.env.VITE_AUTH_REGISTER_PATH,
+  loginPath: "/api/users/login/",
+  registerPath: "/api/users/register/",
 });

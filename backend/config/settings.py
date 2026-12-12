@@ -147,6 +147,9 @@ MAILERS = {
 
 load_dotenv(BASE_DIR / ".env")
 
+FRONTEND_URL = os.getenv("FRONTEND_URL", "http://127.0.0.1:5173")
+
+
 AUTH_USER_MODEL = 'users.User'
 
 REST_FRAMEWORK = {

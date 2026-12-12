@@ -29,7 +29,8 @@ const initialValues = {
  *   onRegister?: (data: {
  *     name: string,
  *     email: string,
- *     password: string
+ *     password: string,
+ *     confirmPassword: string
  *   }) => Promise<unknown>,
  *   onSuccess?: (
  *     result: unknown,
@@ -182,6 +183,7 @@ export default function AuthForm({
       ...(isRegister && { name: values.name.trim() }),
       email: values.email.trim().toLowerCase(),
       password: values.password,
+      ...(isRegister && { confirmPassword: values.confirmPassword }),
     };
 
     submittingRef.current = true;
