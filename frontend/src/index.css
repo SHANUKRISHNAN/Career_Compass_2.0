@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #4f46e5;
+  --color-secondary: #818cf8;
+  --color-background: #f8fafc;
+  --color-heading: #0f172a;
+  --color-muted: #64748b;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, sans-serif;
+  background-color: #f8fafc;
+  color: #0f172a;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: #c7d2fe;
+  color: #312e81;
+}
+
+/* Authentication modal */
+
+.auth-modal::backdrop {
+  background-color: rgb(15 23 42 / 60%);
+  backdrop-filter: blur(5px);
+}
+
+.auth-modal[open] {
+  animation: auth-modal-enter 220ms ease-out both;
+}
+
+.auth-modal[open]::backdrop {
+  animation: auth-backdrop-enter 220ms ease-out both;
+}
+
+@keyframes auth-modal-enter {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes auth-backdrop-enter {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* Respect accessibility motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-modal[open],
+  .auth-modal[open]::backdrop {
+    animation: none;
+  }
+}
