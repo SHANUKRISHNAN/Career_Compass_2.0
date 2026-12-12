@@ -147,6 +147,7 @@ function getErrorMessage(status) {
 
 export const authService = createAuthService({
   baseUrl: import.meta.env.VITE_API_BASE_URL || "",
-  loginPath: import.meta.env.VITE_AUTH_LOGIN_PATH,
-  registerPath: import.meta.env.VITE_AUTH_REGISTER_PATH,
+  loginPath: import.meta.env.VITE_AUTH_LOGIN_PATH || "/api/users/login/",
+  registerPath:
+    import.meta.env.VITE_AUTH_REGISTER_PATH || "/api/users/register/",
 });

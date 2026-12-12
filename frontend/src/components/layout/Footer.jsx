@@ -1,5 +1,7 @@
 import { Compass } from "lucide-react";
 
+const currentYear = new Date().getFullYear();
+
 export default function Footer() {
   return (
     <footer className="border-t border-slate-200 bg-white">
@@ -39,7 +41,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-8 border-t border-slate-200 pt-6 text-center text-sm text-muted">
-          © {new Date().getFullYear()} CareerCompass.
+          © {currentYear} CareerCompass.
           All rights reserved.
         </div>
       </div>

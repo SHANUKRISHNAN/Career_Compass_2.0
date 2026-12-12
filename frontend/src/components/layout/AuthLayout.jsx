@@ -7,6 +7,8 @@ import {
   Sparkles,
 } from "lucide-react";
 
+const currentYear = new Date().getFullYear();
+
 export default function AuthLayout({ children }) {
   return (
     <div className="grid min-h-dvh bg-white lg:grid-cols-2">
@@ -132,7 +134,7 @@ export default function AuthLayout({ children }) {
         </div>
 
         <footer className="text-center text-xs text-muted">
-          © {new Date().getFullYear()} CareerCompass.
+          © {currentYear} CareerCompass.
           All rights reserved.
         </footer>
       </main>
